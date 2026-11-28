@@ -1,0 +1,14 @@
+Cette archive contient BepInEx, redistribué sans modification.
+
+BepInEx 6.0.0-be.793 (Unity IL2CPP, Windows x64)
+  Licence : GNU LGPL 2.1
+  Sources : https://github.com/BepInEx/BepInEx (commit dbc82f05b8ea34833de5b6a723eb60dd8398e0b1)
+  Builds  : https://builds.bepinex.dev/projects/bepinex_be
+  Texte de la licence : fichier LICENCE-BepInEx.txt joint
+
+BepInEx embarque lui-même d'autres composants, chacun sous sa propre licence, consultable
+sur la page de son projet : le runtime .NET (Microsoft), UnityDoorstop, HarmonyX, MonoMod,
+Il2CppInterop, Cpp2IL, AsmResolver, Iced, Mono.Cecil.
+
+DevourMorePlayers n'est affilié ni à Straight Back Games ni à l'équipe BepInEx.
+Aucun fichier du jeu DEVOUR n'est inclus dans cette archive.
