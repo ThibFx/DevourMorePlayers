@@ -9,6 +9,7 @@ Projet non officiel, sans lien avec Straight Back Games. Parties privées unique
 - L'hôte choisit le nombre maximum de joueurs, de 2 à 16, avec un curseur sur l'écran d'hébergement.
 - Le lobby Steam et la session réseau acceptent ce nombre de joueurs.
 - Le bouton d'invitation reste actif au-delà de 4 joueurs, et un compteur s'affiche à côté du nom du serveur.
+- L'IA du démon et des animaux tient compte de tous les joueurs, pas seulement des quatre premiers : lampe UV, vue, ouïe, contact.
 
 ## Limites connues
 

@@ -12,7 +12,7 @@ public class Plugin : BasePlugin
 {
     public const string Guid = "devour.moreplayers";
     public const string Name = "DevourMorePlayers";
-    public const string Version = "0.6.0";
+    public const string Version = "0.6.1";
 
     internal static ManualLogSource Logger = null!;
     internal static ModConfig Settings = null!;
@@ -38,6 +38,7 @@ public class Plugin : BasePlugin
         LimitPatches.Install(this);
         ExtraPlayers.Install(this);
         HostSlider.Install(this);
+        AiArrays.Install(this);
 
         if (Settings.Diagnostics.Value)
         {

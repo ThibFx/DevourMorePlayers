@@ -69,6 +69,7 @@ internal static class LimitPatches
         try
         {
             _clients = 0;
+            AiArrays.Reset();
             if (cmd == null || cmd.Mode != BoltNetworkModes.Server) return;
 
             var config = cmd.Config;
