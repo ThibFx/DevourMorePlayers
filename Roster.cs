@@ -17,6 +17,7 @@ public sealed class RosterUpdater : MonoBehaviour
     {
         Roster.Tick();
         InventoryExtras.Tick();
+        Spectator.Tick();
         Notice.Tick();
     }
 }
@@ -27,6 +28,7 @@ internal static class Roster
     private const string KeyVersion = "dmp.v";
     private const string KeyCharacter = "dmp.c";
     private const string KeyReady = "dmp.r";
+    private const string KeySpectator = "dmp.s";
     private const string PrefsCharacter = "SurvivalPrefabId";
     private const float Interval = 0.5f;
 
@@ -37,6 +39,7 @@ internal static class Roster
         public string Version = string.Empty;
         public string Character = string.Empty;
         public bool Ready;
+        public bool Spectator;
         public bool HasSlot;
         public bool IsMe;
     }
@@ -50,6 +53,11 @@ internal static class Roster
     private static ulong _lobby;
     private static ulong _me;
     private static bool _ready;
+
+    public static bool WantsSpectate { get; private set; }
+    private static GameObject? _spectateButton;
+    private static Text? _spectateLabel;
+    private static Action? _onSpectate;
     private static bool _hasSlot = true;
     private static string _status = string.Empty;
     private static float _statusUntil;
@@ -131,6 +139,7 @@ internal static class Roster
         _lobby = lobby;
         _me = SteamApi.MySteamId();
         _ready = false;
+        WantsSpectate = false;
         Published.Clear();
         Characters.Clear();
         LoadCharacters();
@@ -168,6 +177,7 @@ internal static class Roster
         Set(KeyVersion, Plugin.Version);
         Set(KeyCharacter, CurrentCharacter());
         Set(KeyReady, ready ? "1" : "0");
+        Set(KeySpectator, WantsSpectate ? "1" : "0");
     }
 
     private static void Set(string key, string value)
@@ -209,6 +219,7 @@ internal static class Roster
                 Version = SteamApi.MemberData(_lobby, id, KeyVersion),
                 Character = SteamApi.MemberData(_lobby, id, KeyCharacter),
                 Ready = SteamApi.MemberData(_lobby, id, KeyReady) == "1",
+                Spectator = SteamApi.MemberData(_lobby, id, KeySpectator) == "1",
                 HasSlot = HasSlot(id),
                 IsMe = id == _me,
             });
@@ -236,6 +247,7 @@ internal static class Roster
 
             string state;
             if (string.IsNullOrEmpty(m.Version)) state = "<color=#999999>sans le mod</color>";
+            else if (m.Spectator) state = "<color=#8AB4F8>spectateur</color>";
             else if (m.Ready) state = "<color=#7CD67C>prêt</color>";
             else state = "<color=#E0A040>pas prêt</color>";
 
@@ -249,7 +261,10 @@ internal static class Roster
         if (_status.Length > 0 && Time.unscaledTime < _statusUntil) text.Append($"\n<color=#E05050>{Escape(_status)}</color>");
         _list.text = text.ToString();
 
-        var showControls = !_hasSlot;
+        if (_spectateButton != null) _spectateButton.SetActive(!BoltNetwork.IsServer);
+        if (_spectateLabel != null) _spectateLabel.text = WantsSpectate ? "Spectateur : oui" : "Spectateur : non";
+
+        var showControls = !_hasSlot && !WantsSpectate;
         if (_controls != null) _controls.SetActive(showControls);
         if (showControls && Buttons.Count > 0) Link.Attach(Buttons[Buttons.Count - 1]);
         else Link.Detach();
@@ -291,6 +306,12 @@ internal static class Roster
         }
     }
 
+    private static void ToggleSpectate()
+    {
+        WantsSpectate = !WantsSpectate;
+        _next = 0f;
+    }
+
     private static void ToggleReady()
     {
         _ready = !_ready;
@@ -307,7 +328,7 @@ internal static class Roster
             var waiting = new List<string>();
             foreach (var m in Members)
             {
-                if (!m.HasSlot && !string.IsNullOrEmpty(m.Version) && !m.Ready) waiting.Add(m.Name);
+                if (!m.HasSlot && !m.Spectator && !string.IsNullOrEmpty(m.Version) && !m.Ready) waiting.Add(m.Name);
             }
 
             if (waiting.Count == 0) return true;
@@ -362,12 +383,16 @@ private static void Build()
         _onPrevious = () => ChangeCharacter(-1);
         _onNext = () => ChangeCharacter(1);
         _onReady = ToggleReady;
+        _onSpectate = ToggleSpectate;
 
         Button(controls, font, "<", new Vector2(0f, 0.5f), new Vector2(30f, 0f), new Vector2(56f, 48f), _onPrevious);
         _characterLabel = Label(Placed(Child("Character", controls), new Vector2(0f, 0.5f), new Vector2(150f, 0f), new Vector2(170f, 48f)), font, 24, TextAnchor.MiddleCenter);
         Button(controls, font, ">", new Vector2(0f, 0.5f), new Vector2(270f, 0f), new Vector2(56f, 48f), _onNext);
         _readyLabel = Button(controls, font, "Je suis prêt", new Vector2(1f, 0.5f), new Vector2(-85f, 0f), new Vector2(170f, 48f), _onReady);
         GamepadLink.Row(Buttons.ToArray());
+
+        _spectateLabel = Button(panel, font, "Spectateur : non", new Vector2(1f, 1f), new Vector2(-110f, -28f), new Vector2(200f, 40f), _onSpectate);
+        _spectateButton = _spectateLabel.transform.parent.gameObject;
     }
 
     private static Text Button(RectTransform parent, Font? font, string caption, Vector2 anchor, Vector2 offset, Vector2 size, Action onClick)

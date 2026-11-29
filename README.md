@@ -13,6 +13,9 @@ Projet non officiel, sans lien avec Straight Back Games. Parties privées unique
 - La difficulté augmente avec le nombre de joueurs : plus de démons, crises de rage plus rapprochées. Réglable.
 - Les joueurs au-delà de 4 retrouvent leurs statistiques et leurs objets achetés, vérifiés par Steam comme pour les autres.
 - Les fins de partie et l'horloge fonctionnent au-delà de 4 joueurs.
+- Les joueurs au-delà de 4 apparaissent écartés autour des points d'apparition, pas les uns sur les autres.
+- Un joueur dont la version du mod diffère de celle de l'hôte est refusé à l'entrée, avec un message qui explique pourquoi.
+- Mode spectateur (expérimental) : un joueur peut suivre la partie sans personnage, depuis une caméra qui suit les autres.
 - Le mod se met à jour tout seul. Un message s'affiche quand une nouvelle version est prête.
 
 ## Limites connues
@@ -41,6 +44,7 @@ Le fichier `BepInEx\config\devour.moreplayers.cfg` contient aussi :
 - `MaxPlayers` (défaut 8, de 2 à 16) : la valeur du curseur.
 - `AutoUpdate` (défaut activé) : au lancement du jeu, le mod vérifie s'il existe une version plus récente et l'installe pour le lancement suivant. Les mises à jour sont signées ; une mise à jour qui ne porte pas la signature de l'auteur est refusée.
 - `DifficultyScale` (défaut 1, de 0 à 3) : pour l'hôte, au-delà de 4 joueurs. 0 garde les réglages du jeu pour 4 joueurs, 1 ajoute des démons et rapproche les crises de rage en proportion des joueurs en plus, 2 double cet effet.
+- `RequireSameVersion` (défaut activé) : l'hôte refuse les joueurs qui n'ont pas la même version du mod.
 - `ShowRoster` (défaut activé) : affiche le tableau des joueurs au-delà de 4.
 - `RequireAllReady` (défaut activé) : l'hôte ne peut lancer que lorsque tous les joueurs hors scène sont prêts.
 - `Diagnostics` et `TraceConnections` : écrivent dans `BepInEx\LogOutput.log` ce que le mod observe. Sans pseudo ni identifiant Steam.

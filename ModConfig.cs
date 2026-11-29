@@ -13,6 +13,7 @@ internal sealed class ModConfig
     public ConfigEntry<int> MaxPlayers { get; }
     public ConfigEntry<bool> AutoUpdate { get; }
     public ConfigEntry<float> DifficultyScale { get; }
+    public ConfigEntry<bool> RequireSameVersion { get; }
     public ConfigEntry<bool> ShowRoster { get; }
     public ConfigEntry<bool> RequireAllReady { get; }
     public ConfigEntry<bool> AlwaysShowRoster { get; }
@@ -36,6 +37,10 @@ internal sealed class ModConfig
             new ConfigDescription(
                 "Pour l'hote, au-dela de quatre joueurs : 0 garde les reglages du jeu pour quatre, 1 ajoute des demons et raccourcit l'attente entre les crises de rage en proportion des joueurs en plus, 2 double cet effet.",
                 new AcceptableValueRange<float>(0f, 3f)));
+
+        RequireSameVersion = file.Bind(
+            "Lobby", "RequireSameVersion", true,
+            "Pour l'hote : refuse les joueurs qui n'ont pas exactement la meme version du mod, avec un message qui leur explique pourquoi.");
 
         ShowRoster = file.Bind(
             "Lobby", "ShowRoster", true,

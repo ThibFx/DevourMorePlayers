@@ -4,7 +4,7 @@
     <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>DevourMorePlayers</AssemblyName>
     <RootNamespace>DevourMorePlayers</RootNamespace>
-    <Version>0.7.0</Version>
+    <Version>0.8.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
@@ -35,6 +35,9 @@
     <Reference Include="UnityEngine.UI"><HintPath>$(GameDir)\BepInEx\interop\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Assembly-CSharp"><HintPath>$(GameDir)\BepInEx\interop\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="BehaviorDesigner.Runtime"><HintPath>$(GameDir)\BepInEx\interop\BehaviorDesigner.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(GameDir)\BepInEx\interop\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(GameDir)\BepInEx\interop\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Rewired_Core"><HintPath>$(GameDir)\BepInEx\interop\Rewired_Core.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="bolt"><HintPath>$(GameDir)\BepInEx\interop\bolt.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="bolt.user"><HintPath>$(GameDir)\BepInEx\interop\bolt.user.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="udpkit"><HintPath>$(GameDir)\BepInEx\interop\udpkit.dll</HintPath><Private>false</Private></Reference>
