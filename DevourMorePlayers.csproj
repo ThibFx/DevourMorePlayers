@@ -4,7 +4,7 @@
     <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>DevourMorePlayers</AssemblyName>
     <RootNamespace>DevourMorePlayers</RootNamespace>
-    <Version>0.6.1</Version>
+    <Version>0.6.2</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>

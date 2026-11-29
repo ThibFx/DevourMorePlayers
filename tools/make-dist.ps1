@@ -1,7 +1,7 @@
 ﻿param(
     [Parameter(Mandatory)] [string] $BepInExZip,
     [string] $Dotnet = 'dotnet',
-    [string] $Version = '0.6.1',
+    [string] $Version = '0.6.2',
     [string] $Stage = (Join-Path ([IO.Path]::GetTempPath()) 'dmp-dist')
 )
 

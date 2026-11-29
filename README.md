@@ -15,6 +15,7 @@ Projet non officiel, sans lien avec Straight Back Games. Parties privées unique
 
 - Le lobby du jeu n'a que 4 emplacements. À partir du cinquième, les joueurs sont connectés mais n'y apparaissent pas : pas de personnage visible, pas de bouton « prêt ». Ils jouent ensuite normalement, avec le dernier personnage qu'ils avaient choisi.
 - Testé en partie réelle à 8 joueurs. Au-delà, rien n'est vérifié.
+- Les statistiques de fin de partie n'ont que 4 places : au-delà, seuls quatre joueurs y figurent.
 - Les cinématiques de fin prévoient 4 personnages.
 
 ## Installer

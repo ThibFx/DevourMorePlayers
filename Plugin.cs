@@ -12,7 +12,7 @@ public class Plugin : BasePlugin
 {
     public const string Guid = "devour.moreplayers";
     public const string Name = "DevourMorePlayers";
-    public const string Version = "0.6.1";
+    public const string Version = "0.6.2";
 
     internal static ManualLogSource Logger = null!;
     internal static ModConfig Settings = null!;
@@ -39,6 +39,7 @@ public class Plugin : BasePlugin
         ExtraPlayers.Install(this);
         HostSlider.Install(this);
         AiArrays.Install(this);
+        GameFixes.Install(this);
 
         if (Settings.Diagnostics.Value)
         {
@@ -46,7 +47,7 @@ public class Plugin : BasePlugin
         }
     }
 
-    internal void TryPatch(Type target, string method, Type[]? parameters, MethodInfo? prefix = null, MethodInfo? postfix = null)
+    internal void TryPatch(Type target, string method, Type[]? parameters, MethodInfo? prefix = null, MethodInfo? postfix = null, MethodInfo? finalizer = null)
     {
         var label = $"{target.Name}.{method}";
         try
@@ -61,7 +62,8 @@ public class Plugin : BasePlugin
             _harmony.Patch(
                 original,
                 prefix: prefix == null ? null : new HarmonyMethod(prefix),
-                postfix: postfix == null ? null : new HarmonyMethod(postfix));
+                postfix: postfix == null ? null : new HarmonyMethod(postfix),
+                finalizer: finalizer == null ? null : new HarmonyMethod(finalizer));
             Log.LogInfo($"[patch] {label} : ok");
         }
         catch (Exception e)
