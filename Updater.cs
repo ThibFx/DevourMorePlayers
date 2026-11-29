@@ -73,6 +73,7 @@ internal static class Updater
                 }
 
                 Install(pluginPath, dll);
+                Notice.UpdateInstalled(version);
                 log($"[maj] version {version} installee, active au prochain lancement du jeu");
             }
             catch (Exception e)

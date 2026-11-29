@@ -35,6 +35,31 @@ internal static class Diagnostics
         {
             InstallConnectionTraces(plugin);
         }
+
+        InstallEndTraces(plugin);
+    }
+
+    private static void InstallEndTraces(Plugin plugin)
+    {
+        var enter = Hook(nameof(EndStepPrefix));
+        var fail = Hook(nameof(EndStepFinalizer));
+        plugin.TryPatch(typeof(Survival), nameof(Survival.OnEndingEvent), null, prefix: enter, finalizer: fail);
+        plugin.TryPatch(typeof(Survival), nameof(Survival.PlayEnding), null, prefix: enter, finalizer: fail);
+        plugin.TryPatch(typeof(Survival), nameof(Survival.OnEndingComplete), null, prefix: enter, finalizer: fail);
+        plugin.TryPatch(typeof(GameUI), nameof(GameUI.ExitGame), null, prefix: enter, finalizer: fail);
+        plugin.TryPatch(typeof(Menu), nameof(Menu.SceneLoadLocalDone), null, prefix: enter, finalizer: fail);
+        plugin.TryPatch(typeof(Menu), nameof(Menu.ShowGameStats), null, prefix: enter, finalizer: fail);
+    }
+
+    private static void EndStepPrefix(MethodBase __originalMethod)
+    {
+        Log($"[fin] {__originalMethod.DeclaringType?.Name}.{__originalMethod.Name}");
+    }
+
+    private static void EndStepFinalizer(MethodBase __originalMethod, Exception? __exception)
+    {
+        if (__exception == null) return;
+        Plugin.Logger.LogError($"[fin] {__originalMethod.DeclaringType?.Name}.{__originalMethod.Name} a echoue : {__exception.GetType().Name}: {__exception.Message}");
     }
 
     private static void InstallConnectionTraces(Plugin plugin)

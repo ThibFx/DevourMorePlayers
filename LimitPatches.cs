@@ -31,6 +31,8 @@ internal static class LimitPatches
 
     private static int _clients;
 
+    internal static int ConnectedPlayers => _clients + 1;
+
     private static void ConnectedPostfix(Menu __instance)
     {
         if (!BoltNetwork.IsServer) return;

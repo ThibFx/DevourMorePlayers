@@ -1,7 +1,7 @@
 ﻿param(
     [Parameter(Mandatory)] [string] $BepInExZip,
     [string] $Dotnet = 'dotnet',
-    [string] $Version = '0.6.2',
+    [string] $Version = '0.7.0',
     [string] $Stage = (Join-Path ([IO.Path]::GetTempPath()) 'dmp-dist')
 )
 
@@ -50,6 +50,7 @@ $utf8Bom = New-Object Text.UTF8Encoding($true)
 $notice = [IO.File]::ReadAllText((Join-Path $Root 'INSTALLATION.md')) -replace '(?m)^#+\s*', '' -replace '`', ''
 [IO.File]::WriteAllText((Join-Path $out 'LISEZ-MOI.txt'), $notice, $utf8Bom)
 Copy-Item (Join-Path $Root 'installer\LICENCE-BepInEx.txt') $out
+Copy-Item (Join-Path $Root 'LICENSE') (Join-Path $out 'LICENCE.txt')
 [IO.File]::WriteAllText((Join-Path $out 'LICENCES-TIERS.txt'), [IO.File]::ReadAllText((Join-Path $Root 'installer\LICENCES-TIERS.txt')), $utf8Bom)
 
 $dist = Join-Path $Root 'dist'

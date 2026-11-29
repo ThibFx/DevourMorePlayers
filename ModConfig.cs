@@ -12,6 +12,10 @@ internal sealed class ModConfig
 
     public ConfigEntry<int> MaxPlayers { get; }
     public ConfigEntry<bool> AutoUpdate { get; }
+    public ConfigEntry<float> DifficultyScale { get; }
+    public ConfigEntry<bool> ShowRoster { get; }
+    public ConfigEntry<bool> RequireAllReady { get; }
+    public ConfigEntry<bool> AlwaysShowRoster { get; }
     public ConfigEntry<bool> Diagnostics { get; }
     public ConfigEntry<bool> TraceConnections { get; }
 
@@ -26,6 +30,24 @@ internal sealed class ModConfig
         AutoUpdate = file.Bind(
             "General", "AutoUpdate", true,
             "Au lancement du jeu, verifie s'il existe une version plus recente du mod et l'installe pour le lancement suivant. Les mises a jour sont signees ; une mise a jour non signee par l'auteur est refusee.");
+
+        DifficultyScale = file.Bind(
+            "Equilibrage", "DifficultyScale", 1f,
+            new ConfigDescription(
+                "Pour l'hote, au-dela de quatre joueurs : 0 garde les reglages du jeu pour quatre, 1 ajoute des demons et raccourcit l'attente entre les crises de rage en proportion des joueurs en plus, 2 double cet effet.",
+                new AcceptableValueRange<float>(0f, 3f)));
+
+        ShowRoster = file.Bind(
+            "Lobby", "ShowRoster", true,
+            "Affiche dans le lobby la liste de tous les joueurs, avec leur personnage et s'ils sont prets, quand il y a plus de quatre joueurs. Les joueurs hors scene y choisissent leur personnage et se declarent prets.");
+
+        RequireAllReady = file.Bind(
+            "Lobby", "RequireAllReady", true,
+            "Pour l'hote : n'autorise le lancement que lorsque tous les joueurs hors scene equipes du mod sont prets.");
+
+        AlwaysShowRoster = file.Bind(
+            "Debug", "AlwaysShowRoster", false,
+            "Affiche le tableau des joueurs meme a quatre joueurs ou moins.");
 
         Diagnostics = file.Bind(
             "Debug", "Diagnostics", true,

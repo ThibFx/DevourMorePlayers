@@ -13,6 +13,9 @@ internal static class HostSlider
     private static GameObject? _root;
     private static Text? _label;
     private static Action<float>? _onChanged;
+    private static Slider? _slider;
+    private static Menu? _menu;
+    private static readonly GamepadLink Link = new(() => _menu?.hostStartButton);
 
     public static void Install(Plugin plugin)
     {
@@ -30,6 +33,8 @@ internal static class HostSlider
         {
             if (_root == null) Build(__instance);
             if (_root != null) _root.SetActive(true);
+            _menu = __instance;
+            if (_slider != null) Link.Attach(_slider);
         }
         catch (Exception e)
         {
@@ -42,6 +47,7 @@ internal static class HostSlider
         try
         {
             if (_root != null) _root.SetActive(false);
+            Link.Detach();
         }
         catch (Exception e)
         {
@@ -111,6 +117,7 @@ internal static class HostSlider
         slider.maxValue = ModConfig.MaxPlayersCeiling;
         slider.value = ModConfig.ClampMaxPlayers(Plugin.Settings.MaxPlayers.Value);
         slider.interactable = true;
+        _slider = slider;
 
         _onChanged = OnChanged;
         slider.onValueChanged.AddListener(_onChanged);
